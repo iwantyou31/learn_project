@@ -1,0 +1,12 @@
+# Временные файлы
+__pycache__
+*.pyc
+*.pya
+*.pyd
+# вирт окружение
+venv/
+env/
+.env
+.venv/
+# сис файлы
+Thumbs.db # Тоько для Windows
