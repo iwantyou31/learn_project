@@ -1,10 +1,114 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learn Project</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <nav class="navbar">
+        <div class="navbar-brand">
+            <span class="navbar-logo">🌐</span>
+            <span class="navbar-title">Learn Project</span>
+        </div>
+        <div class="navbar-links">
+            <a href="#" class="navbar-link active">Главная</a>
+            <a href="#" class="navbar-link">О проекте</a>
+            <a href="#" class="navbar-link">Контакты</a>
+        </div>
+    </nav>
 
+    <main class="main-content">
+        <div class="hero-section">
+            <h1>Лабораторная работа №1</h1>
+            <p class="hero-subtitle">Создание проекта и базовой структуры веб-приложения</p>
+        </div>
+
+        <div class="cards-grid">
+            <div class="card" id="api-status">
+                <div class="card-header">
+                    <h3 class="card-title">📡 Статус API</h3>
+                    <span class="status-indicator status-offline" id="status-indicator">
+                        <span class="status-dot"></span>
+                        Проверка...
+                    </span>
+                </div>
+                <div class="card-body">
+                    <p class="card-text" id="status-message">Ожидание проверки...</p>
+                    <p class="card-text card-text-muted" id="last-checked"></p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">🖥 Frontend</h3>
+                </div>
+                <div class="card-body">
+                    <p class="card-text">Клиентская часть приложения (HTML, CSS, JavaScript), работающая в браузере пользователя.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">⚙️ Backend</h3>
+                </div>
+                <div class="card-body">
+                    <p class="card-text">Серверная часть приложения (Python, Flask), обрабатывающая запросы и возвращающая данные.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">🔗 API</h3>
+                </div>
+                <div class="card-body">
+                    <p class="card-text">Интерфейс для обмена данными между фронтендом и бэкендом по протоколу HTTP.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="monitoring-controls">
+            <h3 class="section-title">🎮 Управление мониторингом</h3>
+            <div class="button-group">
+                <button class="btn btn-start" id="btn-start" onclick="startApiMonitoring()">▶ Запустить мониторинг</button>
+                <button class="btn btn-stop" id="btn-stop" onclick="stopApiMonitoring()" disabled>⏹ Остановить мониторинг</button>
+            </div>
+            <p class="monitoring-status" id="monitoring-status">Статус: 🔴 Мониторинг остановлен</p>
+        </div>
+
+        <div class="bottom-grid">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">📋 Лог событий</h3>
+                </div>
+                <div class="card-body">
+                    <div class="log-panel" id="log-panel">
+                        <p class="log-entry log-entry-muted">Лог пуст. Запустите мониторинг.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">🐛 Debug Panel</h3>
+                </div>
+                <div class="card-body">
+                    <div class="debug-form">
+                        <input type="text" class="debug-input" id="debug-endpoint" value="/" placeholder="Endpoint">
+                        <button class="btn btn-start" onclick="sendDebugRequest()">Отправить</button>
+                        <button class="btn btn-stop" onclick="clearDebugResponse()">Очистить</button>
+                    </div>
+                    <pre class="code-block" id="debug-response" style="display:none;"></pre>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2025 Learn Project — Лабораторная работа №1</p>
+    </footer>
+
+    <script src="script.js"></script>
 </body>
 </html>

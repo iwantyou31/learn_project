@@ -9,4 +9,4 @@ env/
 .env
 .venv/
 # сис файлы
-Thumbs.db # Тоько для Windows
+Thumbs.db #Только для Windows
